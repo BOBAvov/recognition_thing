@@ -144,6 +144,7 @@ async def default_handler(
     if message.photo:
         # Автоматически обрабатываем фото
         await state.set_state(RecognitionStates.waiting_for_image)
+        # Вызываем process_image напрямую, передав все необходимые параметры
         await process_image(message, state, bot, clip_model)
     else:
         # Подсказка для пользователя

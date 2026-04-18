@@ -48,6 +48,9 @@ class BotApp:
         storage = MemoryStorage()
         self.dp = Dispatcher(storage=storage)
 
+        # Передаем clip_model в диспетчер (dependency injection)
+        self.dp["clip_model"] = self.clip_model
+
         # Регистрируем маршруты
         self.dp.include_router(router)
 
@@ -112,4 +115,3 @@ if __name__ == "__main__":
     except Exception as e:
         logger.critical(f"Ошибка запуска: {e}")
         sys.exit(1)
-
