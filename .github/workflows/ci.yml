@@ -1,0 +1,19 @@
+name: GitHub Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Check configuration
+      run: |
+        echo "✅ Конфигурация готова"
+        ls -la .github/workflows/
+        cat .gitignore | head -20
+

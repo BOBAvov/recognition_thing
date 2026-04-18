@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+    bot:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: search_bot
+        env_file:
+            - .env
+        ports:
+            - "8000:8000"
+        restart: unless-stopped
+        volumes:
+            - ./logs:/app/logs
+            - .:/app
+        environment:
+            - ENVIRONMENT=development
+            - DEVICE=cpu
+            - LOG_LEVEL=INFO
+        command: python main.py
+        # Для разработки можно добавить ограничения ресурсов
+        # deploy:
+        #     resources:
+        #         limits:
+        #             cpus: '2'
+        #             memory: 2G
+

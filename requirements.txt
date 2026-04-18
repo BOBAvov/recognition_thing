@@ -1,0 +1,26 @@
+# Core
+python-dotenv==1.0.0
+PyYAML==6.0
+
+# Telegram Bot
+aiogram==3.3.0
+
+# ML/Vision
+torch==2.11.0
+torchvision==0.26.0
+transformers==4.36.2
+Pillow>=10.4.0
+
+# Utils
+numpy>=2.1.0
+matplotlib>=3.9.0
+
+# Logging
+loguru==0.7.2
+
+# Production server
+uvicorn==0.24.0
+fastapi==0.109.0
+
+# Development
+python-multipart==0.0.6

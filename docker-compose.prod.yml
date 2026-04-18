@@ -1,0 +1,41 @@
+version: "3.8"
+
+# Production конфигурация для слабого сервера (4CPU + 4GB RAM)
+services:
+    bot:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: search_bot_prod
+        env_file:
+            - .env
+        restart: unless-stopped
+        volumes:
+            - ./logs:/app/logs
+        environment:
+            - ENVIRONMENT=production
+            - DEVICE=cpu
+            - LOG_LEVEL=WARNING
+        # Ограничиваем ресурсы для стабильности на слабом сервере
+        deploy:
+            resources:
+                limits:
+                    cpus: '2'
+                    memory: 2G
+                reservations:
+                    cpus: '1'
+                    memory: 1G
+        # Здоровье контейнера
+        healthcheck:
+            test: ["CMD", "python", "-c", "import torch; import transformers; print('OK')"]
+            interval: 300s
+            timeout: 10s
+            retries: 3
+            start_period: 60s
+        # Логирование
+        logging:
+            driver: "json-file"
+            options:
+                max-size: "10m"
+                max-file: "3"
+

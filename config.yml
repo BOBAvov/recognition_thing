@@ -1,0 +1,37 @@
+# Lost Item Recognition Bot Configuration
+# Все не-секретные данные здесь
+
+# Модель CLIP
+model:
+  id: "openai/clip-vit-base-patch32"
+  device: "auto"  # auto, cuda, cpu
+  threshold: 0.25
+
+# Категории для распознавания
+items:
+  - wallet
+  - keys
+  - phone
+  - glasses
+  - backpack
+  - umbrella
+  - notebook
+  - headphones
+  - watch
+  - ring
+
+# Логирование
+logging:
+  level: "INFO"
+  file: "logs/bot.log"
+  rotation: "500 MB"
+  retention: "7 days"
+
+# Прокси
+proxy:
+  url: "http://127.0.0.1:12334"
+  enabled: true  # Установи true для использования прокси
+
+# Окружение
+environment: "development"  # development, production
+
